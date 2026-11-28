@@ -1,0 +1,20 @@
+name: Deploy Worker
+
+# Run on every push to main
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Download the code and install packages
+      - uses: actions/checkout@v4
+      - run: npm ci
+
+      # Publish to Cloudflare using the saved secrets
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
